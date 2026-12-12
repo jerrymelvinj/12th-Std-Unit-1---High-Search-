@@ -1,0 +1,23 @@
+{
+  "name": "thanner-ilatha-tamil-lyric-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "12th Std Tamil memory poem lyric video – தன்னேர் இலாத தமிழ் (Remotion)",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render ThannerIlathaTamil out/thanner-ilatha-tamil.mp4",
+    "still": "remotion still ThannerIlathaTamil out/still.png --frame=900",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}
