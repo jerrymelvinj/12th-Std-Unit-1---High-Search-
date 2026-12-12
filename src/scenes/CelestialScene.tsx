@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { C, SANS_FONT, TAMIL_FONT, W, H } from "../theme";
-import { clamp, Embers, Stars, SunDisc, Vignette } from "../shared";
+import { clamp, Embers, GradientText, Stars, SunDisc, Vignette } from "../shared";
 import { CUES } from "../lyrics";
 
 /** Is a cue for `line` active at absolute second `t`? Returns 0..1 with soft edges. */
@@ -241,21 +241,26 @@ export const CelestialScene: React.FC<{ durSec: number; startSec: number }> = ({
           left: 960,
           width: 960,
           top: 250,
-          textAlign: "center",
-          fontFamily: TAMIL_FONT,
-          fontWeight: 800,
-          fontSize: 165,
-          lineHeight: 1.2,
-          background: `linear-gradient(180deg, #FFF6D6 0%, ${C.gold} 45%, ${C.goldDeep} 100%)`,
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          color: "transparent",
+          height: 200,
           filter: `drop-shadow(0 0 ${20 + tamilFocus * 30}px rgba(255,190,80,${0.5 + tamilFocus * 0.4}))`,
           opacity: rise * rightBoost * slide,
           transform: `translateY(${(1 - rise) * 200}px) scale(${1 + tamilFocus * 0.06})`,
         }}
       >
-        தமிழ்
+        <GradientText
+          id="tamilGlyph"
+          text="தமிழ்"
+          width={960}
+          height={200}
+          fontFamily={TAMIL_FONT}
+          fontSize={165}
+          vertical
+          stops={[
+            { offset: 0, color: "#FFF6D6" },
+            { offset: 45, color: C.gold },
+            { offset: 100, color: C.goldDeep },
+          ]}
+        />
       </div>
 
       {/* captions */}

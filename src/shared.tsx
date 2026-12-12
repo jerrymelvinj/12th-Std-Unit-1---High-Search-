@@ -272,3 +272,42 @@ export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as 
  */
 export const fitTamil = (text: string, maxWidth: number, maxSize: number) =>
   Math.min(maxSize, Math.floor(maxWidth / (text.length * 0.7)));
+
+/**
+ * Gradient-filled text drawn as SVG (more reliable than CSS background-clip:text
+ * under parallel rendering).
+ */
+export const GradientText: React.FC<{
+  id: string;
+  text: string;
+  width: number;
+  height: number;
+  fontFamily: string;
+  fontSize: number;
+  fontWeight?: number;
+  stops: { offset: number; color: string }[];
+  vertical?: boolean;
+  style?: React.CSSProperties;
+}> = ({ id, text, width, height, fontFamily, fontSize, fontWeight = 800, stops, vertical, style }) => (
+  <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ overflow: "visible", ...style }}>
+    <defs>
+      <linearGradient id={id} x1="0" y1="0" x2={vertical ? 0 : 1} y2={vertical ? 1 : 0}>
+        {stops.map((s, i) => (
+          <stop key={i} offset={`${Math.min(100, Math.max(0, s.offset))}%`} stopColor={s.color} />
+        ))}
+      </linearGradient>
+    </defs>
+    <text
+      x={width / 2}
+      y={height / 2}
+      textAnchor="middle"
+      dominantBaseline="central"
+      fontFamily={fontFamily}
+      fontSize={fontSize}
+      fontWeight={fontWeight}
+      fill={`url(#${id})`}
+    >
+      {text}
+    </text>
+  </svg>
+);

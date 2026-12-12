@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { C, SANS_FONT, TAMIL_FONT, W, H } from "../theme";
-import { clamp, Embers, Kuthuvilakku, LampDefs, ridgePath, Stars, Vignette } from "../shared";
+import { clamp, Embers, GradientText, Kuthuvilakku, LampDefs, ridgePath, Stars, Vignette } from "../shared";
 
 /** Ornate golden Tamil archway (thoranavaayil) between towering peaks, flanked by Kuthuvilakku lamps. */
 export const IntroScene: React.FC<{ durSec: number }> = ({ durSec }) => {
@@ -210,20 +210,26 @@ export const IntroScene: React.FC<{ durSec: number }> = ({ durSec }) => {
         <div
           style={{
             position: "relative",
-            fontFamily: TAMIL_FONT,
-            fontWeight: 800,
-            fontSize: 80,
-            lineHeight: 1.35,
-            background: `linear-gradient(100deg, #B87A1E 0%, ${C.gold} 30%, #FFF6D6 ${(shimmerX / 1920) * 100}%, ${C.gold} 70%, #B87A1E 100%)`,
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            color: "transparent",
             filter: "drop-shadow(0 0 22px rgba(255,180,70,0.55))",
             transform: `translateY(${(1 - titleIn) * 40}px) scale(${0.92 + titleIn * 0.08})`,
             opacity: titleIn,
           }}
         >
-          தன்னேர் இலாத தமிழ்
+          <GradientText
+            id="introTitle"
+            text="தன்னேர் இலாத தமிழ்"
+            width={1100}
+            height={112}
+            fontFamily={TAMIL_FONT}
+            fontSize={80}
+            stops={[
+              { offset: 0, color: "#B87A1E" },
+              { offset: 25, color: C.gold },
+              { offset: (shimmerX / 1920) * 100, color: "#FFF6D6" },
+              { offset: 75, color: C.gold },
+              { offset: 100, color: "#B87A1E" },
+            ].sort((a, b) => a.offset - b.offset)}
+          />
         </div>
         <div
           style={{
